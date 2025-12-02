@@ -38,8 +38,8 @@ train_pred <- predict(model, train, type="class")
 mean(train_pred == train$Deal)
 
 #cross validate
-cv_results <- function(train, formula, control, n_iter = 5, train_fraction = 0.6, seed = 123) {  
-  set.seed(seed)
+cv_results <- function(train, formula, control, n_iter = 5, train_fraction = 0.6) {  
+  set.seed(123)
   accuracies <- numeric(n_iter)
   
   for (i in 1:n_iter) { 
